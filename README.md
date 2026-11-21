@@ -3,13 +3,13 @@
 # 💰 Azure FinOps & Governance Toolkit
 
 [![Azure](https://img.shields.io/badge/Azure-Cost_Management-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://azure.microsoft.com/)
-[![FinOps](https://img.shields.io/badge/FinOps-Certified-00C853?style=for-the-badge)](https://www.finops.org/)
+[![FinOps CI](actions/workflows/finops-ci.yml/badge.svg)](actions/workflows/finops-ci.yml)
 [![Terraform](https://img.shields.io/badge/Terraform-Policy_as_Code-623CE4?style=for-the-badge&logo=terraform&logoColor=white)](https://www.terraform.io/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-Automation-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://docs.microsoft.com/en-us/powershell/)
 
 **Automated cost optimization, governance policies, and FinOps practices for enterprise Azure environments.**
 
-*Saving real money in production — not just dashboards.*
+Policy-as-code guardrails, cost-allocation tagging, and automated remediation scripts for Azure environments.
 
 </div>
 
