@@ -1,0 +1,49 @@
+name: FinOps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  terraform-fmt:
+    name: Terraform Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive policies/terraform
+
+  powershell-syntax:
+    name: PowerShell Syntax Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell syntax
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path scripts -Filter *.ps1 -Recurse
+          if (-not $files) { Write-Error "No .ps1 files found in scripts/"; exit 1 }
+          $hasErrors = $false
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $hasErrors = $true
+              foreach ($err in $errors) {
+                Write-Error "$($file.FullName):$($err.Extent.StartLineNumber): $($err.Message)"
+              }
+            } else {
+              Write-Host "OK: $($file.FullName)"
+            }
+          }
+          if ($hasErrors) { exit 1 }
