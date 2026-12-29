@@ -75,4 +75,4 @@ if ($orphanedIps) {
     Write-Host "  -> No disassociated Public IPs found." -ForegroundColor Green
 }
 
-Write-Host "`n[✔] FinOps Audit Completed." -ForegroundColor Cyan
+Write-Host "`n[OK] FinOps Audit Completed." -ForegroundColor Cyan
